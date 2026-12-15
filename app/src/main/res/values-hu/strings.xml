@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string-array name="view_count_units">
-        <item>\u00a0E</item>
-        <item>\u00a0M</item>
-        <item>\u00a0Mrd</item>
+        <item>K</item>
+        <item>M</item>
+        <item>B</item>
     </string-array>
     <plurals name="release_view_count">
         <item quantity="one">%1$s megtekintés</item>
