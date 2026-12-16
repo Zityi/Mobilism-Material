@@ -530,7 +530,7 @@
     </plurals>
     <string name="about_whats_new">Újdonságok</string>
     <string name="changelog_fallback">Különféle fejlesztések és hibajavítások</string>
-    <string name="changelog_got_it">Értem</string>
+    <string name="changelog_got_it">Ok</string>
     <string name="about_links">Hivatkozások</string>
     <string name="about_github">GitHub</string>
     <string name="about_github_summary">Forráskód, kiadások és hibajelentések</string>
