@@ -266,8 +266,8 @@
     <string name="snow_volume">Hó mennyisége</string>
     <string name="holiday_lights">Karácsonyi fények</string>
     <string name="snow_percent">%1$d%%</string>
-    <string name="appearance_compact_lists">Sűrített listák</string>
-    <string name="appearance_compact_lists_summary">Kisebb sorok megjelenítése a Legújabb és a népszerű lapokon.</string>
+    <string name="appearance_compact_lists">Sűrűbb elrendezésű listák</string>
+    <string name="appearance_compact_lists_summary">Kisebb sormagasság a Legújabb és a Legjobb nézetben.</string>
     <string name="appearance_format_release_text">Kiadás szövegének formázása</string>
     <string name="appearance_release_overview">Kiadási áttekintés megjelenítése először</string>
     <string name="appearance_release_overview_summary">Előnézeti szöveg a letöltések felett.</string>
