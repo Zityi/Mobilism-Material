@@ -38,14 +38,15 @@ data class AppearanceState(
     val customFontName: String? = null,
     val compactFeed: Boolean = false,
     val releaseTextCleanup: Boolean = true,
+    val releaseOverviewFirst: Boolean = false,
     val holidaySnow: Boolean = true,
     val snow: SnowSettings = SnowSettings(),
     val browseTabs: List<BrowseTab> = BrowseTab.entries,
     val tabOrder: List<BrowseTab> = BrowseTab.entries,
 ) {
     val themes: List<ThemeDefinition> get() = ThemeCatalog.builtIn + customThemes
-    fun visibleBrowseTabs(categoryPage: Boolean): List<BrowseTab> =
-        tabOrder.filter { it in browseTabs && (categoryPage || it != BrowseTab.Categories) }
+    fun visibleBrowseTabs(): List<BrowseTab> =
+        tabOrder.filter { it in browseTabs }
             .ifEmpty { listOf(BrowseTab.Home) }
     val theme: ThemeDefinition get() = ThemeCatalog.resolve(themeId, customThemes)
 }
@@ -62,6 +63,7 @@ class AppearanceStore(private val context: Context) {
         font = AppFont.entries.firstOrNull { it.name == preferences.getString("font", null) } ?: AppFont.Geist,
         reduceMotion = preferences.getBoolean("reduce-motion", false),
         compactFeed = preferences.getBoolean("compact-feed", false),
+        releaseOverviewFirst = preferences.getBoolean("release-overview-first", false),
         browseTabs = BrowseTab.entries.filter { it.name in preferences.getStringSet("browse-tabs", null).orEmpty() }
             .ifEmpty { BrowseTab.entries },
         tabOrder = (preferences.getString("tab-order", null).orEmpty().split(',').mapNotNull { name ->
@@ -85,6 +87,7 @@ class AppearanceStore(private val context: Context) {
         val selected = savedSelection()
         mutableState.update { selected.copy(
             releaseTextCleanup = it.releaseTextCleanup,
+            releaseOverviewFirst = it.releaseOverviewFirst,
             holidaySnow = it.holidaySnow,
             snow = it.snow,
             font = if (selected.font == AppFont.Custom && customFont == null) AppFont.Geist else selected.font,
@@ -101,6 +104,11 @@ class AppearanceStore(private val context: Context) {
         val saved = developer.getBoolean(RELEASE_TEXT_CLEANUP, true)
         preferences.edit().putBoolean(RELEASE_TEXT_CLEANUP, saved).apply()
         return saved
+    }
+
+    fun setReleaseOverviewFirst(enabled: Boolean) {
+        preferences.edit().putBoolean("release-overview-first", enabled).apply()
+        mutableState.update { it.copy(releaseOverviewFirst = enabled) }
     }
 
     fun setReleaseTextCleanup(enabled: Boolean) {
@@ -151,11 +159,10 @@ class AppearanceStore(private val context: Context) {
         mutableState.update { it.copy(tabOrder = updated) }
     }
 
-    fun browseTab(tab: BrowseTab, visible: Boolean, categoryPage: Boolean) {
-        val state = mutableState.value
-        val current = state.browseTabs + state.visibleBrowseTabs(categoryPage)
+    fun browseTab(tab: BrowseTab, visible: Boolean) {
+        val current = mutableState.value.visibleBrowseTabs()
         val tabs = BrowseTab.entries.filter { if (it == tab) visible else it in current }
-        if (tabs.none { categoryPage || it != BrowseTab.Categories }) return
+        if (tabs.isEmpty()) return
         preferences.edit().putStringSet("browse-tabs", tabs.map { it.name }.toSet()).apply()
         mutableState.update { it.copy(browseTabs = tabs) }
     }

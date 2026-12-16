@@ -167,6 +167,10 @@ private fun MainNavigation(model: MobilismViewModel, auth: AuthState, notificati
     val context = LocalContext.current
     val followPermission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { }
     val app = context.applicationContext as MobilismApplication
+    val gates by app.remoteControl.featureGates.collectAsStateWithLifecycle()
+    val overviewAvailable = remember(gates) {
+        gates[org.mobilism.material.data.FeatureGate.ShowReleaseOverviewFirst]
+    }
     val catalogs by app.repository.categoryCatalogs.collectAsStateWithLifecycle()
     val hideAdult by model.contentPreferences.hideAdult.collectAsStateWithLifecycle()
     var viewedArtwork by remember(auth, hideAdult) { mutableStateOf(emptyMap<Long, List<String>>()) }
@@ -254,9 +258,8 @@ private fun MainNavigation(model: MobilismViewModel, auth: AuthState, notificati
                 loadedHome.copy(latest = loadedHome.latest.visible(), popular = loadedHome.popular.visible(),
                     discovery = loadedHome.discovery.visible()).withViewedArtwork(viewedArtwork)
             }
-            val gates by app.remoteControl.featureGates.collectAsStateWithLifecycle()
             val infiniteScroll = remember(gates) { gates[org.mobilism.material.data.FeatureGate.InfiniteScroll] }
-            val visibleTabs = appearance.visibleBrowseTabs(developer.categoryPageActive)
+            val visibleTabs = appearance.visibleBrowseTabs()
             var tab by rememberSaveable(feed.section) {
                 mutableStateOf(openingTab?.takeIf { it in visibleTabs } ?: visibleTabs.first())
             }
@@ -403,11 +406,12 @@ private fun MainNavigation(model: MobilismViewModel, auth: AuthState, notificati
                 val error by followingModel.error.collectAsStateWithLifecycle()
                 val preferences by followingModel.preferences.state.collectAsStateWithLifecycle()
                 val limits by followingModel.limits.collectAsStateWithLifecycle()
+                val batchEnabled = remember(gates) { gates[org.mobilism.material.data.FeatureGate.BatchDownloadsEnabled] }
                 val premium = premiumForScreen(model.debrid.state, auth, developer.debridEnabled)
                 FollowingScreen(library, installed, check, error, preferences, followingModel.preferences,
                     app.followNotifications, model.library, followingModel::refresh, followingModel::checkNow, followingModel::link,
                     onRelease = nav::openReleaseTopic, snackbar = snackbar, limits = limits,
-                    batchDownloads = if (developer.enabled && developer.batchDownloads && auth is AuthState.SignedIn && premium.hasPremiumAccount(auth))
+                    batchDownloads = if (batchEnabled && auth is AuthState.SignedIn && premium.hasPremiumAccount(auth))
                         { updates -> BatchDownloadControls(updates, auth.username, downloads, nav::openReleaseTopic) } else null)
             }
         }
@@ -504,9 +508,6 @@ private fun MainNavigation(model: MobilismViewModel, auth: AuthState, notificati
                 onDisable = model.developer::disable, onBack = { nav.popBackStack() },
                 onMarkdownSyntax = model.developer::setMarkdownSyntax,
                 onManualNoticeChecks = model.developer::setManualNoticeChecks,
-                onBatchDownloads = model.developer::setBatchDownloads,
-                onReleaseOverview = model.developer::setReleaseOverview,
-                onCategoryPage = model.developer::setCategoryPage,
                 onCheckNotices = {
                     app.remoteControl.refresh(force = true)
                     when {
@@ -534,11 +535,11 @@ private fun MainNavigation(model: MobilismViewModel, auth: AuthState, notificati
         }
         composable("appearance") {
             AppearanceScreen(appearance, model.appearance, onTabs = { nav.navigate("appearance/tabs") },
-                onBack = { nav.popBackStack() })
+                overviewAvailable = overviewAvailable, onBack = { nav.popBackStack() })
         }
         composable("appearance/tabs") {
             val page by model.landingPage.state.collectAsStateWithLifecycle()
-            TabsScreen(appearance, model.appearance, developer.categoryPageActive, page, model.landingPage::select) {
+            TabsScreen(appearance, model.appearance, page, model.landingPage::select) {
                 nav.popBackStack()
             }
         }
@@ -616,7 +617,7 @@ private fun MainNavigation(model: MobilismViewModel, auth: AuthState, notificati
                     nav.popBackStack()
                     if (!alreadyHidden) recentlyHidden = item
                 },
-                overviewFirst = developer.enabled && developer.releaseOverview,
+                overviewFirst = overviewAvailable && appearance.releaseOverviewFirst,
                 onDismissDownloadsTour = if (downloadsTourSeen) null else app.releaseDisplay::dismissDownloadsTour,
                 onCategories = if (categoryStore != null && state.release?.section != null) ({ assigningCategories = true }) else null,
                 onLike = detail::toggleLike, onActionMessageShown = detail::actionMessageShown,

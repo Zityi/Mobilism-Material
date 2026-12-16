@@ -115,8 +115,8 @@
         <item quantity="one">%1$d nap</item>
         <item quantity="other">%1$d nap</item>
     </plurals>
-    <string name="dev_release_overview">Kiadási áttekintés megjelenítése először</string>
-    <string name="dev_category_page">Kategóriák lap</string>
+    <string name="appearance_release_overview">Kiadási áttekintés megjelenítése először</string>
+    <string name="appearance_release_overview_summary">Rövid leírás a letöltések felett.</string>
     <string name="hidden_app_message">Alkalmazás elrejtve</string>
     <string name="hidden_release_message">Kiadás elrejtve</string>
     <string name="follow_have_version">Nekem ez a verzió van</string>
@@ -357,7 +357,6 @@
     <string name="follow_checked_at">Utoljára ellenőrizve: %1$s</string>
     <string name="follow_filter">Követett alkalmazások szűrése</string>
     <string name="follow_filters">Követési szűrők</string>
-    <string name="dev_batch_downloads">Prémium csoportos letöltések</string>
     <string name="batch_download_all">Összes letöltése</string>
     <string name="batch_choose_folder">Válasszon belső letöltési mappát a Beállításokban.</string>
     <string name="batch_disabled">A csoportos letöltések ki vannak kapcsolva.</string>
@@ -488,7 +487,7 @@
     <string name="settings_premium_summary">Ellenőrzött Prémium fiókok kezelése.</string>
     <string name="settings_privacy">Adatvédelem és diagnosztika</string>
     <string name="settings_usage">Használati jelentés</string>
-    <string name="settings_usage_summary">Véletlenszerű jelentési azonosítóval számolja a telepítéseket.</string>
+    <string name="settings_usage_summary">Telepítésszám véletlen azonosítóval.</string>
     <string name="settings_app">Alkalmazás</string>
     <string name="settings_developer_summary">Diagnosztika és kísérleti funkciók.</string>
     <string name="settings_about">Mobilism Material névjegy</string>

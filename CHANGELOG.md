@@ -2,12 +2,15 @@
 
 ## Unreleased
 
-- Added Debrid-Link Premium downloads by @djdigy in [#19](https://github.com/LosLonelyDevs/Mobilism-Material/pull/19#top).
+## 0.1.30
+
+- Debrid-Link Premium downloads by @djdigy in [#19](https://github.com/LosLonelyDevs/Mobilism-Material/pull/19#top).
 - Hungarian translation by @Zityi in [#17](https://github.com/LosLonelyDevs/Mobilism-Material/pull/17#top).
-- Choose language, tab order and default tab.
-- Recent comments show minutes. Shorter view counts.
-- Undo hiding releases. Improved mod notes.
-- Members-only topics and thanks counts.
+- New: Categories tab. Customize app tabs and their order
+- New: Download history, language selection, members only forum topics
+- Premium batch downloads
+- Fixed bug that made you re-login all the time
+- Various bug fixes and improvements
 
 ## 0.1.29
 
