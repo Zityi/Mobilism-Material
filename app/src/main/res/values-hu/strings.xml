@@ -275,7 +275,7 @@
     <string name="accessibility_text_size">Szövegméret</string>
     <string name="accessibility_haptics">Tapintásos visszajelzés</string>
     <string name="haptics_off">Ki</string>
-    <string name="haptics_light">Világos</string>
+    <string name="haptics_light">Gyenge</string>
     <string name="haptics_standard">Normál</string>
     <string name="haptics_strong">Erős</string>
     <string name="appearance_motion">Mozgás</string>
